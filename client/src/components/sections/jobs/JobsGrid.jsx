@@ -8,61 +8,70 @@ const JobsGrid = () => {
   const navigate = useNavigate();
 
   const [jobs, setJobs] = useState([]);
-  const [companies, setCompanies] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  /* ================= FETCH DATA ================= */
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const jobsRes = await axios.get(
-          "https://jobpulse-server.up.railway.app/api/jobs"
-        );
-
-        const companiesRes = await axios.get(
-          "https://jobpulse-server.up.railway.app/api/companies"
-        );
-
-        setJobs(jobsRes.data.jobs || []);
-        setCompanies(companiesRes.data.companies || []);
-      } catch (err) {
-        console.error("Error fetching jobs or companies:", err);
-      }
-    };
-
-    fetchData();
+    fetchJobs();
   }, []);
 
-  /* ================= FIND COMPANY ================= */
-  const getCompany = (jobCompany) => {
-    return companies.find(
-      (c) => c._id === jobCompany || c.name === jobCompany
-    );
+  const fetchJobs = async () => {
+    try {
+      const res = await axios.get(
+        "https://curly-giggle-r4x5v59prv4pc99q-5012.app.github.dev/api/jobs"
+      );
+
+      console.log("Jobs API:", res.data);
+
+      setJobs(res.data.jobs || []);
+    } catch (error) {
+      console.error("Jobs Fetch Error:", error);
+    } finally {
+      setLoading(false);
+    }
   };
+
+  if (loading) {
+    return <h2>Loading Jobs...</h2>;
+  }
+
+  if (jobs.length === 0) {
+    return <h2>No Jobs Available</h2>;
+  }
 
   return (
     <div className="jobs-grid">
-      {jobs.map((job) => {
-        const company = getCompany(job.company);
+      {jobs.map((job) => (
+        <div
+          key={job._id}
+          className="job-card"
+          onClick={() => navigate(`/job/${job._id}`)}
+        >
+          <img
+            src={
+              job.company?.logo ||
+              "https://via.placeholder.com/100"
+            }
+            alt={job.company?.name}
+          />
 
-        if (!company) return null;
+          <div className="job-info">
+            <h3>{job.title}</h3>
 
-        return (
-          <div
-            key={job._id}
-            className="job-card"
-            onClick={() => navigate(`/job/${job._id}`)}
-          >
-            <img src={company.logo} alt={company.name} />
+            <p>
+              <strong>Company:</strong>{" "}
+              {job.company?.name || "Unknown Company"}
+            </p>
 
-            <div className="job-info">
-              <h3>{job.title}</h3>
-              <p>{company.name}</p>
-              <p>{job.location}</p>
-              <p>{job.salary}</p>
-            </div>
+            <p>
+              <strong>Location:</strong> {job.location}
+            </p>
+
+            <p>
+              <strong>Salary:</strong> {job.salary}
+            </p>
           </div>
-        );
-      })}
+        </div>
+      ))}
     </div>
   );
 };
