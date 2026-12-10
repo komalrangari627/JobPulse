@@ -10,18 +10,35 @@ import jobRoute from "./Routers/jobRouter.js";
 import applyRoute from "./Routers/applyRouter.js";
 import interviewRoute from "./Routers/interviewRoutes.js";
 import aiRoute from "./Routers/aiRouter.js";
+import { companyModel } from "./models/companySchema.js";
+import { jobModel } from "./models/jobSchema.js";
 
 dotenv.config();
 
 const app = express();
 
-app.use(cors({
-  origin: [
-    "http://localhost:5173",
-    "https://job-pulse-tau.vercel.app"
-  ],
-  credentials: true,
-}));
+
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://job-pulse-tau.vercel.app",
+];
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (
+        !origin ||
+        allowedOrigins.includes(origin) ||
+        origin.endsWith(".app.github.dev")
+      ) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+    credentials: true,
+  })
+);
 
 app.use(express.json());
 app.use("/uploads", express.static("uploads"));

@@ -13,4 +13,4 @@ const jobSchema = new mongoose.Schema({
   salary: String,
 });
 
-export const jobModel = mongoose.model("Job", jobSchema);
+export const jobModel = mongoose.model("jobs", jobSchema);

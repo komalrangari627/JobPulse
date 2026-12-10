@@ -8,9 +8,12 @@ const companySchema = new mongoose.Schema({
   createdJobs: [
     {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "Job",
+      ref: "jobs",
     },
   ],
 });
 
-export const companyModel = mongoose.model("Company", companySchema);
+export const companyModel = mongoose.model(
+  "companies",
+  companySchema
+);

@@ -37,12 +37,11 @@ export const getAllJobs = async (req, res) => {
       jobs,
     });
   } catch (error) {
-    console.error("GET JOBS ERROR:", error);
+    console.log("GET JOBS ERROR:", error);
 
     res.status(500).json({
       success: false,
-      message: "Server error while fetching jobs",
-      error: error.message,
+      message: error.message,
     });
   }
 };
