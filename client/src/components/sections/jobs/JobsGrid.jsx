@@ -17,7 +17,7 @@ const JobsGrid = () => {
   const fetchJobs = async () => {
     try {
       const res = await axios.get(
-        "https://curly-giggle-r4x5v59prv4pc99q-5012.app.github.dev/api/jobs"
+        "https://job-pulse-murex.vercel.app/api/jobs"
       );
 
       console.log("Jobs API:", res.data);
